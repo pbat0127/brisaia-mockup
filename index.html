@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrisaIA · Anticipa la demanda, cuida los recursos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{--g:#006341;--g2:#00919D;--ol:#71812A;--gr:#858C8C;--ink:#14211F;--mut:#565D5D;--bg:#F4F6F5;--line:#D9DDDD;--soft:#EEF0F0;--tg:#E6F3EC;--to:#EEF1DC;--tc:#D3EEF0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;margin:0}
+button{font-family:inherit}
+.hg{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+.muted{color:var(--mut)}
+/* selector de versión */
+.switch{background:#1D2B29;color:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px 12px;font-size:13px}
+.switch button{border:1px solid #4A5A57;background:transparent;color:#D6E2DF;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px;cursor:pointer;min-height:36px}
+.switch button.on{background:#fff;color:#1D2B29;border-color:#fff}
+/* barra de marca */
+.brand{background:var(--g);color:#fff;padding:16px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.brand .id{display:flex;align-items:center;gap:14px}
+.brand img{height:48px;width:auto;display:block}
+.brand .div{width:1px;height:40px;background:rgba(255,255,255,.35)}
+.brand .name{font-family:"Space Grotesk",Inter,sans-serif;font-size:22px;font-weight:600}
+.brand .tag{font-size:13px;color:#D3EAE0}
+.foot{font-size:12px;color:var(--mut);text-align:center;margin:8px 0 0}
+/* comunes */
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#DCEFE7;color:var(--g)}.prog{background:var(--to);color:#4F5A1D}.off{background:var(--soft);color:#4E5555}
+.pos{color:#4F5A1D;font-weight:600}.neg{color:var(--g);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--soft);vertical-align:middle}
+.scrollx{overflow-x:auto}
+/* versión intuitiva */
+.int main{max-width:1120px;margin:0 auto;padding:28px 20px 36px;display:flex;flex-direction:column;gap:32px}
+.int .card{border-radius:16px;padding:22px}
+.day{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 12px;text-align:left;cursor:pointer;color:var(--ink);min-height:120px}
+.day.on{border-color:var(--g);background:var(--tg);box-shadow:0 0 0 2px var(--g) inset}
+.pill{border:1px solid #B8BEBE;background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer;min-height:44px}
+.pill.on{background:var(--g);border-color:var(--g);color:#fff}
+.btn{border:0;background:var(--g);color:#fff;border-radius:10px;padding:12px 18px;font-weight:600;font-size:15px;cursor:pointer;min-height:48px}
+.btn.ghost{background:#fff;color:var(--g);border:1px solid var(--g)}
+.step{border:1px solid #B8BEBE;background:#fff;border-radius:8px;width:40px;height:40px;font-weight:600;font-size:18px;color:var(--ink);cursor:pointer}
+.lvl{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.lv-alta{background:var(--g);color:#fff}.lv-media{background:var(--tc);color:#005A61}.lv-baja{background:var(--to);color:#4F5A1D}.st-ok{background:var(--tg);color:var(--g)}.st-pend{background:var(--to);color:#4F5A1D}
+.dot{width:100%;aspect-ratio:1;border-radius:6px;border:1px solid #B8BEBE;cursor:pointer;padding:0}
+.d-occ{background:var(--g);border-color:var(--g)}.d-vac{background:#C9D58F;border-color:var(--ol)}.d-free{background:var(--soft);cursor:default}
+.big{font:600 22px/1.3 "Space Grotesk",Inter,sans-serif;margin:10px 0 6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--soft);font-size:14px}
+.ico{width:40px;height:40px;border-radius:50%;background:var(--tg);display:flex;align-items:center;justify-content:center;flex:none}
+.progress{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.progress>div{height:100%;background:var(--g);border-radius:6px;transition:width .3s}
+/* app móvil */
+.mobwrap{display:flex;justify-content:center;padding:24px 12px}
+.phone{width:390px;height:844px;max-width:100%;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;position:relative;border-radius:36px;border:10px solid #1D2B29;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+@media (max-width:480px){.switch{flex-wrap:nowrap;gap:4px;padding:6px}.switch>span{display:none}.switch button{padding:6px 10px;font-size:12px;min-height:34px;white-space:nowrap}.mobwrap{padding:0}.phone{width:100vw;height:calc(100vh - 46px);height:calc(100dvh - 46px);border:0;border-radius:0;box-shadow:none}}
+.m-head{background:var(--g);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;flex:none}
+.m-head img{height:32px;width:auto}
+.m-scroll{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+.m-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.task,.dayrow{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;cursor:pointer;color:var(--ink);min-height:72px}
+.dayrow{border-radius:14px;padding:12px 14px;min-height:60px}
+.dayrow.on{border-color:var(--g);box-shadow:0 0 0 2px var(--g) inset;background:var(--tg)}
+.mpill{border:1px solid #B8BEBE;background:#fff;border-radius:999px;padding:8px 12px;font-weight:600;font-size:13px;color:var(--ink);cursor:pointer;min-height:44px}
+.mpill.on{background:var(--g);border-color:var(--g);color:#fff}
+.mbtn{border:0;background:var(--g);color:#fff;border-radius:12px;padding:12px 16px;font-weight:600;font-size:15px;cursor:pointer;min-height:50px;flex:1}
+.mbtn.ghost{background:#fff;color:var(--g);border:1px solid var(--g)}
+.m-nav{flex:none;background:#fff;border-top:1px solid var(--line);display:flex;padding:4px 8px 10px}
+.m-tab{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;font-weight:600;font-size:12px;color:var(--mut);cursor:pointer;min-height:56px}
+.m-tab.on{color:var(--g)}
+.mroom{border:1px solid #B8BEBE;border-radius:10px;padding:0;height:44px;font-weight:600;font-size:12px;cursor:pointer;color:var(--ink);background:#fff}
+.mroom.r-occ{background:var(--g);border-color:var(--g);color:#fff}.mroom.r-vac{background:#C9D58F;border-color:var(--ol);color:#2E3510}.mroom.r-free{background:var(--soft);color:var(--mut);cursor:default}
+.sheet-bg{position:absolute;inset:0;background:rgba(20,33,31,.45);display:flex;flex-direction:column;justify-content:flex-end}
+.sheet{background:#fff;border-radius:22px 22px 0 0;padding:10px 18px 22px;max-height:78%;overflow-y:auto}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const LOGO = "data:image/png;base64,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";
+const S = {
+  view: 'int',
+  int: { day: 0, scenario: 'base', done: {}, open: {}, adj: {}, pres: {} },
+  mob: { tab: 'hoy', day: 0, scenario: 'base', done: {}, adj: {}, pres: {}, sheet: null, offline: false }
+};
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pct = v => Math.round(v * 100) + ' %';
+const fmt = n => n.toLocaleString('es-DO');
+const ROOMS = 200;
+const brand = (sub, right) => `<header class="brand"><div class="id"><img src="${LOGO}" alt="Logo de Grupo Puntacana"><div class="div"></div><div><div class="name">BrisaIA</div><div class="tag">${sub}</div></div></div>${right || ''}</header>`;
+
+/* ---------- modelo compartido (versión intuitiva y móvil) ---------- */
+const SC2 = { base: [0.74, 'Semana normal'], alta: [0.84, 'Temporada alta'], baja: [0.54, 'Temporada baja'], caida: [0.70, 'Menos turistas de EE. UU.'] };
+const dateOf = d => new Date(Date.now() + d * 864e5);
+const occ2 = (sc, d) => { const L = SC2[sc][0]; const wd = dateOf(d).getDay(); const b = wd === 6 ? 0.06 : (wd === 5 || wd === 0) ? 0.03 : -0.02; return Math.max(0.3, Math.min(0.97, L + b + 0.004 * Math.sin(d * 1.7))); };
+const lvlOf = v => v >= 0.8 ? ['alta', 'Alta'] : v >= 0.65 ? ['media', 'Media'] : ['baja', 'Baja'];
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const nameOf = d => d === 0 ? 'Hoy' : d === 1 ? 'Mañana' : cap(dateOf(d).toLocaleDateString('es-DO', { weekday: 'long' }));
+function plan(st) {
+  const o = occ2(st.scenario, st.day), lv = lvlOf(o);
+  const occRooms = Math.round(ROOMS * o), guests = Math.round(occRooms * 2.1);
+  const defs = [['hab', 'Camareras', 24, Math.ceil(occRooms / 7)], ['ayb', 'Alimentos y bebidas', 30, Math.ceil(guests / 10)], ['rec', 'Recepción', 8, 4 + Math.ceil(occRooms / 50)], ['man', 'Mantenimiento', 6, 3 + Math.ceil(occRooms / 80)]];
+  let totalBase = 0, totalSug = 0;
+  const depts = defs.map(([id, name, base, s0]) => { const sug = Math.max(0, s0 + (st.adj[id] || 0)); totalBase += base; totalSug += sug; return { id, name, sug }; });
+  const dStaff = totalSug - totalBase;
+  const histGuests = ROOMS * 0.74 * 2.1;
+  const dBuy = Math.round((guests - histGuests) / histGuests * 100);
+  const orders = [['Huevos', 'unid.', 2.2], ['Pollo', 'kg', 0.18], ['Frutas tropicales', 'kg', 0.35], ['Agua embotellada', 'unid.', 3]].map(([item, u, per]) => ({ item, qty: fmt(Math.round(guests * per)) + ' ' + u }));
+  const sold = Math.round(40 * o);
+  let occN = 0, vacN = 0, freeN = 0;
+  const rooms = Array.from({ length: 40 }, (_, i) => {
+    const num = i < 20 ? 201 + i : 301 + i - 20;
+    const isSold = ((i * 7) % 40) < sold;
+    const pres = isSold ? (st.pres[num] ?? (i % 3 !== 0)) : false;
+    const s = !isSold ? 'free' : pres ? 'occ' : 'vac';
+    if (s === 'occ') occN++; else if (s === 'vac') vacN++; else freeN++;
+    return { num, s, isSold, pres };
+  });
+  const kwh = occN * 18 + vacN * 11 + freeN * 4, kwhNo = (occN + vacN) * 18 + freeN * 4;
+  const saving = kwhNo ? Math.round((kwhNo - kwh) / kwhNo * 100) : 0;
+  const wd = dateOf(st.day).getDay();
+  const scenReason = { base: 'La demanda sigue el patrón habitual de esta época', alta: 'Es temporada alta en EE. UU., Canadá y Europa', baja: 'Es temporada baja: llegan menos turistas', caida: 'Las llegadas desde EE. UU. van 5 % por debajo de lo normal' }[st.scenario];
+  const reasons = ['Ya hay ' + Math.max(0, Math.round(o * 100 - 6)) + ' % de las habitaciones reservadas', 'Llegan ' + Math.round(70 + o * 60) + ' vuelos a Punta Cana ese día', (wd === 0 || wd === 6 || wd === 5) ? 'Es fin de semana: suben las llegadas' : 'Es entre semana: llegan menos huéspedes', scenReason];
+  const tail = lv[0] === 'alta' ? 'Prepárate para un día con mucho movimiento.' : lv[0] === 'media' ? 'Un día de demanda normal.' : 'Día tranquilo: buen momento para ahorrar recursos.';
+  const hrs = Math.abs(dStaff) * 8;
+  const finalTxt = (dStaff < 0 ? 'Liberas ' + hrs + ' horas de personal' : dStaff > 0 ? 'Refuerzas el turno con ' + hrs + ' horas para la demanda' : 'Mantienes el turno habitual') + ', pides para ' + guests + ' huéspedes y ahorras cerca de ' + fmt((kwhNo - kwh) * 5) + ' kWh.';
+  const info = {
+    staff: { title: 'Personal', initial: 'P', sentence: 'Programa ' + totalSug + ' personas en turno', short: totalSug + ' personas · ' + (dStaff === 0 ? 'como siempre' : Math.abs(dStaff) + (dStaff > 0 ? ' más' : ' menos')), sub: dStaff === 0 ? 'Igual que un día normal.' : Math.abs(dStaff) + (dStaff > 0 ? ' más' : ' menos') + ' que un día normal (' + totalBase + ').' },
+    buy: { title: 'Compras', initial: 'C', sentence: dBuy === 0 ? 'Pide lo mismo de siempre' : 'Pide ' + Math.abs(dBuy) + ' % ' + (dBuy > 0 ? 'más' : 'menos') + ' de lo habitual', short: (dBuy >= 0 ? '+' : '−') + Math.abs(dBuy) + ' % · ' + guests + ' huéspedes', sub: 'Para ' + guests + ' huéspedes esperados. Menos desperdicio, sin quedarte corto.' },
+    energy: { title: 'Energía', initial: 'E', sentence: (vacN * 5) + ' habitaciones vendidas estarán vacías de día', short: 'Ahorro estimado: ' + saving + ' %', sub: 'BrisaIA las pone en ahorro (26 °C) hasta que entre el huésped: ' + saving + ' % menos energía.' }
+  };
+  return { o, lv, occRooms, guests, depts, totalBase, totalSug, dStaff, orders, rooms, occN, vacN, freeN, saving, reasons, tail, finalTxt, info };
+}
+
+/* ---------- versión intuitiva ---------- */
+const ICONS = {
+  staff: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="#006341" stroke-width="2"/><path d="M4 21c1.5-5 4.5-7 8-7s6.5 2 8 7" fill="none" stroke="#006341" stroke-width="2" stroke-linecap="round"/></svg>',
+  buy: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h3l2.5 11h10l2.5-8H7.5" fill="none" stroke="#006341" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6" fill="#006341"/><circle cx="17" cy="20" r="1.6" fill="#006341"/></svg>',
+  energy: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L5 15h6l-1.5 7L19 9h-6z" fill="none" stroke="#006341" stroke-width="2" stroke-linejoin="round"/></svg>'
+};
+const check = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="9" cy="9" r="8" fill="#E6F3EC"/><path d="M5 9.2l2.6 2.5L13 6.3" fill="none" stroke="#006341" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function viewInt() {
+  const st = S.int, p = plan(st);
+  const who = st.day === 0 ? 'Hoy' : st.day === 1 ? 'Mañana' : 'El ' + nameOf(st.day).toLowerCase();
+  const scen = Object.keys(SC2).map(k => `<button class="pill ${k === st.scenario ? 'on' : ''}" data-a="int.scen" data-v="${k}">${SC2[k][1]}</button>`).join('');
+  const days = Array.from({ length: 7 }, (_, d) => { const v = occ2(st.scenario, d), lv = lvlOf(v); return `<button class="day ${d === st.day ? 'on' : ''}" data-a="int.day" data-v="${d}"><span style="display:block;font-weight:600;font-size:15px">${nameOf(d)}</span><span class="muted" style="display:block;font-size:12px">${dateOf(d).toLocaleDateString('es-DO', { day: 'numeric', month: 'short' })}</span><span class="hg" style="display:block;font-weight:600;font-size:26px;margin:8px 0 6px">${pct(v)}</span><span class="lvl lv-${lv[0]}">${lv[1]}</span></button>`; }).join('');
+  const detail = {
+    staff: p.depts.map(d => `<div class="row"><span>${d.name}</span><span style="display:flex;align-items:center;gap:8px"><button class="step" data-a="int.adj" data-v="${d.id}:-1" aria-label="Quitar una persona">−</button><strong style="min-width:24px;text-align:center">${d.sug}</strong><button class="step" data-a="int.adj" data-v="${d.id}:1" aria-label="Añadir una persona">+</button></span></div>`).join(''),
+    buy: p.orders.map(o => `<div class="row"><span>${o.item}</span><strong>${o.qty}</strong></div>`).join(''),
+    energy: `<p class="muted" style="font-size:13px;margin:0 0 8px">Muestra de 40 habitaciones. Toca una vendida para simular que el huésped entra o sale.</p><div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px">${p.rooms.map(r => `<button class="dot d-${r.s}" ${r.isSold ? '' : 'disabled'} data-a="int.room" data-v="${r.num}" aria-label="Habitación ${r.num}"></button>`).join('')}</div><div class="muted" style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin-top:10px"><span>■ <span style="color:#006341">Huésped dentro</span></span><span>■ <span style="color:#71812A">Vendida, vacía: ahorro</span></span><span>■ Libre: apagada</span></div>`
+  };
+  const toggleTxt = { staff: 'Ver o cambiar', buy: 'Ver detalle', energy: 'Ver habitaciones' };
+  const cards = ['staff', 'buy', 'energy'].map(k => {
+    const i = p.info[k], done = st.done[k], open = st.open[k];
+    return `<div class="card"><div style="display:flex;align-items:center;gap:12px"><span class="ico">${ICONS[k]}</span><h3 style="font-size:18px">${i.title}</h3></div><p class="big">${i.sentence}</p><p class="muted" style="margin:0 0 16px;font-size:14px">${i.sub}</p>${open ? `<div style="margin-bottom:14px">${detail[k]}</div>` : ''}${done ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="lvl lv-alta">✓ Aceptado</span><button class="btn ghost" data-a="int.undo" data-v="${k}">Deshacer</button></div>` : `<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-a="int.ok" data-v="${k}">Aceptar</button><button class="btn ghost" data-a="int.open" data-v="${k}">${open ? 'Ocultar' : toggleTxt[k]}</button></div>`}</div>`;
+  }).join('');
+  const n = ['staff', 'buy', 'energy'].filter(k => st.done[k]).length;
+  return `<div class="int">${brand('Anticipa la demanda, cuida los recursos', '<div style="display:flex;align-items:center;gap:8px;font-size:14px;color:#D3EAE0"><span style="width:10px;height:10px;border-radius:50%;background:#9EE3B8;display:inline-block"></span>Sistema conectado · datos protegidos</div>')}<main>
+  <section style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px"><div><h2 style="font-size:24px">1. ¿Cómo viene la semana?</h2><p class="muted" style="margin:6px 0 0;font-size:15px">Toca un día para ver qué preparar.</p></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="muted" style="font-size:13px">Probar escenario:</span>${scen}</div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px">${days}</div>
+  <div class="card" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start"><div style="flex:1 1 420px"><span class="lvl lv-${p.lv[0]}">Demanda ${p.lv[1].toLowerCase()}</span><p class="big" style="font-size:24px">${who} se ocupará el ${pct(p.o)} del hotel: ${p.occRooms} de 200 habitaciones.</p><p class="muted" style="margin:0;font-size:15px">${p.tail}</p></div><div style="flex:1 1 300px"><h3 style="font-size:15px;margin-bottom:8px">¿Por qué lo pensamos?</h3>${p.reasons.map(r => `<div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0">${check}<span>${r}</span></div>`).join('')}</div></div></section>
+  <section style="display:flex;flex-direction:column;gap:16px"><div><h2 style="font-size:24px">2. Lo que BrisaIA te recomienda</h2><p class="muted" style="margin:6px 0 0;font-size:15px">Revisa y acepta. Nada se aplica sin tu aprobación.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start">${cards}</div></section>
+  <section class="card" style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline"><h2 style="font-size:24px">3. Tu plan del día</h2><span style="font-weight:600;font-size:15px">${n} de 3 decisiones listas</span></div><div class="progress"><div style="width:${n / 3 * 100}%"></div></div>${n === 3 ? `<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:#E6F3EC;border-radius:12px;padding:18px"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#006341"/><path d="M13 22.5l6 6L31 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="flex:1 1 400px"><p class="hg" style="margin:0;font-weight:600;font-size:18px">Plan enviado a los equipos.</p><p style="margin:4px 0 0;font-size:15px">${p.finalTxt}</p></div></div>` : `<p class="muted" style="margin:0;font-size:15px">Acepta las tres recomendaciones y BrisaIA enviará el plan a cada equipo: turnos a supervisores, pedidos a compras y temperaturas a los termostatos.</p>`}</section>
+  <p class="foot">Concepto académico · INF-382 UNPHU · datos simulados con supuestos del equipo; no son datos reales de ninguna empresa.</p></main></div>`;
+}
+
+/* ---------- app móvil ---------- */
+function viewMob() {
+  const st = S.mob, p = plan(st);
+  const titles = { hoy: 'Plan del día', semana: 'Pronóstico de la semana', hotel: 'Habitaciones y energía' };
+  let body = '';
+  if (st.tab === 'hoy') {
+    const n = ['staff', 'buy', 'energy'].filter(k => st.done[k]).length;
+    const dash = (p.o * 2 * Math.PI * 44).toFixed(1);
+    body = `<div style="display:flex;justify-content:space-between;align-items:center"><div><div class="hg" style="font-weight:600;font-size:20px">${nameOf(st.day)}</div><div class="muted" style="font-size:13px">${dateOf(st.day).toLocaleDateString('es-DO', { day: 'numeric', month: 'long' })}</div></div><button class="mpill" data-a="mob.tab" data-v="semana">Cambiar día</button></div>
+    ${n === 3 ? `<div style="display:flex;gap:12px;align-items:flex-start;background:#E6F3EC;border-radius:16px;padding:14px"><svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true" style="flex:none"><circle cx="22" cy="22" r="22" fill="#006341"/><path d="M13 22.5l6 6L31 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="hg" style="margin:0;font-weight:600;font-size:16px">Plan enviado a los equipos</p><p style="margin:4px 0 0;font-size:13px">${p.finalTxt}</p></div></div>` : ''}
+    <div class="m-card" style="display:flex;gap:16px;align-items:center"><div style="position:relative;width:104px;height:104px;flex:none" role="img" aria-label="${pct(p.o)} de ocupación prevista"><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44" fill="none" stroke="#EEF0F0" stroke-width="10"/><circle cx="52" cy="52" r="44" fill="none" stroke="#006341" stroke-width="10" stroke-linecap="round" stroke-dasharray="${dash} 400" transform="rotate(-90 52 52)"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="hg" style="font-weight:600;font-size:22px">${pct(p.o)}</span><span style="font-size:10px;color:#565D5D">ocupación</span></div></div><div style="min-width:0"><span class="lvl lv-${p.lv[0]}" style="font-size:12px">Demanda ${p.lv[1].toLowerCase()}</span><p class="hg" style="margin:8px 0 4px;font-weight:600;font-size:16px;line-height:1.3">${p.occRooms} de 200 habitaciones</p><p class="muted" style="margin:0;font-size:13px">${p.tail}</p></div></div>
+    <div><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><h2 style="font-size:17px">Por aprobar</h2><span class="muted" style="font-size:13px">${n} de 3 listas</span></div><div class="progress" style="height:8px;margin-bottom:12px"><div style="width:${n / 3 * 100}%"></div></div><div style="display:flex;flex-direction:column;gap:10px">${['staff', 'buy', 'energy'].map(k => { const i = p.info[k], d = st.done[k]; return `<button class="task" data-a="mob.sheet" data-v="${k}"><span class="ico hg" style="color:#006341;font-weight:600;font-size:15px">${i.initial}</span><span style="flex:1;min-width:0"><span style="display:block;font-weight:600;font-size:15px">${i.title}</span><span class="muted" style="display:block;font-size:13px;margin-top:2px">${i.short}</span></span><span class="lvl ${d ? 'st-ok' : 'st-pend'}" style="font-size:12px">${d ? 'Listo' : 'Pendiente'}</span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true" style="flex:none"><path d="M2 2l6 6-6 6" fill="none" stroke="#565D5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`; }).join('')}</div></div>
+    <div class="m-card"><h3 style="font-size:15px;margin-bottom:4px">¿Por qué lo pensamos?</h3>${p.reasons.map(r => `<div style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:7px 0">${check}<span>${r}</span></div>`).join('')}</div>`;
+  } else if (st.tab === 'semana') {
+    body = `<div><h2 style="font-size:18px">Próximos 7 días</h2><p class="muted" style="margin:4px 0 0;font-size:13px">Toca un día para ver su plan.</p></div><div style="display:flex;flex-direction:column;gap:8px">${Array.from({ length: 7 }, (_, d) => { const v = occ2(st.scenario, d); return `<button class="dayrow ${d === st.day ? 'on' : ''}" data-a="mob.day" data-v="${d}"><span style="width:84px;flex:none"><span style="display:block;font-weight:600;font-size:14px">${nameOf(d)}</span><span class="muted" style="display:block;font-size:12px">${dateOf(d).toLocaleDateString('es-DO', { day: 'numeric', month: 'short' })}</span></span><span class="progress" style="flex:1;height:10px"><span style="display:block;height:100%;width:${Math.round(v * 100)}%;background:#006341;border-radius:6px"></span></span><span style="width:42px;text-align:right;font-weight:600;font-size:14px">${pct(v)}</span></button>`; }).join('')}</div>
+    <div class="m-card"><h3 style="font-size:15px">Simular un escenario</h3><p class="muted" style="margin:4px 0 10px;font-size:13px">Mira cómo cambia el plan si cambia el mercado.</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${Object.keys(SC2).map(k => `<button class="mpill ${k === st.scenario ? 'on' : ''}" data-a="mob.scen" data-v="${k}">${SC2[k][1]}</button>`).join('')}</div></div>`;
+  } else {
+    body = `<div><h2 style="font-size:18px">Habitaciones ahora</h2><p class="muted" style="margin:4px 0 0;font-size:13px">Pisos 2 y 3 · toca una vendida para simular que el huésped entra o sale.</p></div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${[[p.occN, 'Con huésped'], [p.vacN, 'Vacías en ahorro'], [p.saving + ' %', 'Menos energía']].map(([a, b]) => `<div class="m-card" style="padding:12px"><div class="hg" style="font-weight:600;font-size:22px">${a}</div><div class="muted" style="font-size:12px">${b}</div></div>`).join('')}</div>
+    <div class="m-card"><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px">${p.rooms.map(r => `<button class="mroom r-${r.s}" ${r.isSold ? '' : 'disabled'} data-a="mob.room" data-v="${r.num}">${r.num}</button>`).join('')}</div><div class="muted" style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin-top:12px"><span><b style="color:#006341">■</b> Huésped dentro · 23 °C</span><span><b style="color:#71812A">■</b> Vacía · 26 °C</span><span>■ Libre · apagada</span></div></div>
+    <div class="m-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div style="font-weight:600;font-size:14px">${st.offline ? 'Gateway en modo local' : 'Gateway en línea'}</div><div class="muted" style="font-size:12px;margin-top:2px">${st.offline ? 'Sin internet: los termostatos siguen el plan.' : '40 sensores · sincronizado hace 1 min'}</div></div><button class="mpill" style="flex:none" data-a="mob.offline">${st.offline ? 'Reconectar' : 'Simular sin internet'}</button></div>`;
+  }
+  let sheet = '';
+  if (st.sheet) {
+    const k = st.sheet, i = p.info[k], d = st.done[k];
+    const det = k === 'staff' ? p.depts.map(x => `<div class="row"><span>${x.name}</span><span style="display:flex;align-items:center;gap:6px"><button class="step" style="width:44px;height:44px" data-a="mob.adj" data-v="${x.id}:-1" aria-label="Quitar una persona">−</button><strong style="min-width:24px;text-align:center">${x.sug}</strong><button class="step" style="width:44px;height:44px" data-a="mob.adj" data-v="${x.id}:1" aria-label="Añadir una persona">+</button></span></div>`).join('')
+      : k === 'buy' ? p.orders.map(o => `<div class="row"><span>${o.item}</span><strong>${o.qty}</strong></div>`).join('')
+      : `<div class="row"><span>Con huésped dentro</span><strong>23 °C</strong></div><div class="row"><span>Vendida y vacía</span><strong>26 °C ahorro</strong></div><div class="row"><span>Libre</span><strong>Apagada</strong></div><button class="mpill" style="margin-top:12px" data-a="mob.tab" data-v="hotel">Ver habitaciones</button>`;
+    sheet = `<div class="sheet-bg"><button data-a="mob.close" aria-label="Cerrar" style="flex:1;border:0;background:transparent;cursor:pointer"></button><div class="sheet"><div style="width:40px;height:4px;border-radius:2px;background:#D9DDDD;margin:0 auto 14px"></div><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px">${i.title}</h2><span class="lvl ${d ? 'st-ok' : 'st-pend'}" style="font-size:12px">${d ? 'Listo' : 'Pendiente'}</span></div><p class="hg" style="margin:10px 0 4px;font-weight:600;font-size:18px;line-height:1.3">${i.sentence}</p><p class="muted" style="margin:0 0 14px;font-size:13px">${i.sub}</p><div style="margin-bottom:16px">${det}</div><div style="display:flex;gap:10px">${d ? `<button class="mbtn ghost" data-a="mob.undo" data-v="${k}">Deshacer</button>` : `<button class="mbtn" data-a="mob.ok" data-v="${k}">Aceptar</button>`}<button class="mbtn ghost" data-a="mob.close">Cerrar</button></div></div></div>`;
+  }
+  const tabs = [['hoy', 'Hoy', 'M4 11l8-7 8 7v9h-5v-6H9v6H4z'], ['semana', 'Semana', 'M4 6h16v14H4zM4 10h16M9 3v5M15 3v5'], ['hotel', 'Habitaciones', 'M3 20V8l9-5 9 5v12M8 20v-6h8v6M3 20h18']].map(([k, l, d]) => `<button class="m-tab ${st.tab === k ? 'on' : ''}" data-a="mob.tab" data-v="${k}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${l}</button>`).join('');
+  return `<div class="mobwrap"><div class="phone"><header class="m-head"><img src="${LOGO}" alt="Logo de Grupo Puntacana"><div style="width:1px;height:28px;background:rgba(255,255,255,.35)"></div><div style="flex:1;min-width:0"><div class="hg" style="font-size:19px;font-weight:600">BrisaIA</div><div style="font-size:12px;color:#D3EAE0">${titles[st.tab]}</div></div><span style="width:10px;height:10px;border-radius:50%;background:#9EE3B8;display:inline-block" role="img" aria-label="Sistema conectado"></span></header><div class="m-scroll">${body}<p class="muted" style="font-size:11px;margin:0;text-align:center">Concepto académico · INF-382 UNPHU · datos simulados.</p></div><nav class="m-nav" aria-label="Secciones">${tabs}</nav>${sheet}</div></div>`;
+}
+
+/* ---------- render y eventos ---------- */
+function render() {
+  const sc = document.querySelector('.m-scroll'); const keep = sc ? sc.scrollTop : 0;
+  const sw = `<div class="switch" role="group" aria-label="Versión"><span style="opacity:.75">Ver:</span>${[['int', 'Versión web'], ['mob', 'App móvil']].map(([k, l]) => `<button class="${S.view === k ? 'on' : ''}" data-a="view" data-v="${k}">${l}</button>`).join('')}</div>`;
+  document.getElementById('app').innerHTML = sw + (S.view === 'mob' ? viewMob() : viewInt());
+  const sc2 = document.querySelector('.m-scroll'); if (sc2 && render.keepScroll) sc2.scrollTop = keep;
+  render.keepScroll = false;
+}
+const resetPlan = st => { st.done = {}; st.adj = {}; st.pres = {}; if ('open' in st) st.open = {}; if ('sheet' in st) st.sheet = null; };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, v = b.dataset.v;
+  const I = S.int, M = S.mob;
+  const adj = (st, v) => { const [id, d] = v.split(':'); st.adj[id] = (st.adj[id] || 0) + Number(d); };
+  switch (a) {
+    case 'view': S.view = v; window.scrollTo(0, 0); break;
+    case 'int.scen': I.scenario = v; resetPlan(I); break;
+    case 'int.day': I.day = +v; resetPlan(I); break;
+    case 'int.ok': I.done[v] = true; I.open[v] = false; break;
+    case 'int.undo': I.done[v] = false; break;
+    case 'int.open': I.open[v] = !I.open[v]; break;
+    case 'int.adj': adj(I, v); break;
+    case 'int.room': { const n = +v, p = plan(I).rooms.find(r => r.num === n); if (p && p.isSold) I.pres[n] = !p.pres; } break;
+    case 'mob.tab': M.tab = v; M.sheet = null; break;
+    case 'mob.day': M.day = +v; resetPlan(M); M.tab = 'hoy'; break;
+    case 'mob.scen': M.scenario = v; resetPlan(M); break;
+    case 'mob.sheet': M.sheet = v; render.keepScroll = true; break;
+    case 'mob.close': M.sheet = null; render.keepScroll = true; break;
+    case 'mob.ok': M.done[v] = true; M.sheet = null; render.keepScroll = true; break;
+    case 'mob.undo': M.done[v] = false; render.keepScroll = true; break;
+    case 'mob.adj': adj(M, v); render.keepScroll = true; break;
+    case 'mob.room': { const n = +v, p = plan(M).rooms.find(r => r.num === n); if (p && p.isSold) M.pres[n] = !p.pres; render.keepScroll = true; } break;
+    case 'mob.offline': M.offline = !M.offline; render.keepScroll = true; break;
+  }
+  render();
+});
+if (window.innerWidth <= 480) S.view = 'mob';
+render();
+</script>
+</body>
+</html>
